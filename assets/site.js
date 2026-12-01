@@ -5,12 +5,12 @@
   var meta = {
     cs: {
       title: "Taya: Učení hrou pro děti",
-      description: "Taya je vzdělávací aplikace pro děti od 5 do 10 let. Matematika a čtení na ostrovech plných her, bez reklam a bez sledování.",
+      description: "Taya je vzdělávací aplikace pro děti od 5 do 10 let. Matematika, čtení a hodiny na ostrovech plných her, bez reklam a bez sledování.",
       soon: "Již brzy"
     },
     en: {
       title: "Taya Kids: Learning Islands",
-      description: "Taya is a learning app for kids aged 5 to 10. Math and reading on islands full of games, with no ads and no tracking.",
+      description: "Taya is a learning app for kids aged 5 to 10. Math, reading and telling the time on islands full of games, with no ads and no tracking.",
       soon: "Coming soon"
     }
   };
