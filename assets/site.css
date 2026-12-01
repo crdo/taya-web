@@ -14,7 +14,7 @@
   --coral-100: #FFE6E1; --coral-500: #FF5A47; --coral-700: #D93829; --coral-900: #991E14;
   --tang-100: #FFEBDA; --tang-300: #FFBC85; --tang-500: #FF8A1F; --tang-700: #C25200; --tang-900: #8E2C00;
   --sky-100: #E1F3FF; --sky-300: #97D6FF; --sky-500: #22A6F2; --sky-700: #0078C1; --sky-900: #004E7F;
-  --gum-500: #FF5FA2;
+  --gum-100: #FFE5F0; --gum-300: #FFA9CC; --gum-500: #FF5FA2; --gum-700: #D42F78; --gum-900: #8A1048;
   --ink: #231E3D; --slate: #5E5878; --fog: #A9A4C0; --line: #E6E2F3; --line-shade: #D7D2EA;
   --cloud: #F7F5FD; --white: #FFFFFF;
   --display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
@@ -178,10 +178,11 @@ section { position: relative; }
 .island .sym { position: absolute; top: 14px; left: 14px; min-width: 48px; height: 48px; padding: 0 10px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font: 600 20px/1 var(--display); border: 3px solid var(--white); }
 .island .body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 6px; }
 .island h4 { margin: 0; font: 600 22px/1.15 var(--display); }
-.island .free { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 3px 9px; border-radius: 999px; background: var(--mint-100); color: var(--mint-900); font: 800 12px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.island .free, .world-head .free { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 3px 9px; border-radius: 999px; background: var(--mint-100); color: var(--mint-900); font: 800 12px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; }
 .island p { font-size: 16px; color: var(--slate); line-height: 1.45; }
 .math .sym, .math .world-badge { background: var(--tang-500); color: var(--tang-900); }
 .words .sym, .words .world-badge { background: var(--sky-500); color: var(--sky-900); }
+.clock .sym, .clock .world-badge { background: var(--gum-500); color: var(--gum-900); }
 .path-note { margin-top: 56px; display: grid; gap: 24px; align-items: center; background: var(--white); border-radius: 28px; padding: 24px; }
 @media (min-width: 760px) { .path-note { grid-template-columns: 220px 1fr; padding: 28px 36px; } }
 .path-note h3 { font-size: 26px; margin-bottom: 6px; }
@@ -211,7 +212,9 @@ section { position: relative; }
 .price-strip h3 { font-size: 22px; color: var(--sun-900); margin-bottom: 6px; }
 .price-strip p { color: var(--sun-900); max-width: 62ch; line-height: 1.5; }
 .price-strip .price { font: 600 34px/1 var(--display); color: var(--sun-900); white-space: nowrap; }
-.price-strip .price small { font: 700 14px/1 var(--body); }
+.price-strip .prices { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.price-strip .prices li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; color: var(--sun-900); font-weight: 800; }
+.price-strip .prices small { font: 700 14px/1 var(--body); }
 .price-strip + .privacy-strip { margin-top: 16px; }
 .privacy-strip { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-radius: 24px; background: var(--mint-100); padding: 22px 26px; }
 .privacy-strip p { color: var(--mint-900); font-weight: 700; max-width: 62ch; }
@@ -272,10 +275,15 @@ section { position: relative; }
 .plan-nav { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
 .plan-nav-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .plan-nav-label { width: 100%; font: 800 13px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); margin-bottom: 2px; }
-@media (min-width: 720px) { .plan-nav-label { width: 112px; margin: 0; } }
+@media (min-width: 720px) {
+  /* A row that wraps (Clock's seven islands) lines its second line up under the first chip, not under the label. */
+  .plan-nav-row { padding-left: 120px; }
+  .plan-nav-label { width: 112px; margin: 0 0 0 -120px; }
+}
 .plan-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--white); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); text-decoration: none; color: var(--ink); font-weight: 800; font-size: 15px; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
 .plan-chip:hover { color: var(--ink); border-color: var(--tang-300); box-shadow: 0 4px 0 var(--tang-300); }
 .plan-chip.words:hover { border-color: var(--sky-300); box-shadow: 0 4px 0 var(--sky-300); }
+.plan-chip.clock:hover { border-color: var(--gum-300); box-shadow: 0 4px 0 var(--gum-300); }
 .plan-chip:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
 
 .plan-shape .head { margin-bottom: 32px; }
@@ -292,6 +300,7 @@ section { position: relative; }
 
 .plan-world.math { background: var(--tang-100); }
 .plan-world.words { background: var(--sky-100); }
+.plan-world.clock { background: var(--gum-100); }
 .plan-world .world-head { margin-bottom: 40px; }
 .plan-world .world-head h2 { font-size: clamp(32px, 4.4vw, 46px); }
 .plan-world .world-head p { flex: 1 1 100%; margin-left: 0; max-width: 70ch; }
@@ -308,6 +317,7 @@ section { position: relative; }
 .plan-art .sym svg { width: 22px; height: 22px; }
 .plan-world.math .sym { background: var(--tang-500); color: var(--tang-900); }
 .plan-world.words .sym { background: var(--sky-500); color: var(--sky-900); }
+.plan-world.clock .sym { background: var(--gum-500); color: var(--gum-900); }
 .plan-island-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .plan-island-text h3 { font-size: clamp(24px, 3vw, 30px); }
 .plan-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; letter-spacing: .02em; color: var(--slate); }
@@ -332,7 +342,7 @@ section { position: relative; }
 .lessons li:last-child .no { background: var(--sun-300); color: var(--sun-900); }
 .lessons .focus { font-weight: 800; font-size: 17px; line-height: 1.4; }
 .lessons .ex { color: var(--slate); font-size: 16px; line-height: 1.45; }
-.plan-world.math .lessons .ex { font-variant-numeric: tabular-nums; }
+.plan-world.math .lessons .ex, .plan-world.clock .lessons .ex { font-variant-numeric: tabular-nums; }
 
 .plan-cta .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 .plan-cta .stores { justify-content: center; }
